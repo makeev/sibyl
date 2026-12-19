@@ -11,6 +11,7 @@ from sibyl.config import Settings
 from sibyl.news import NewsService
 from sibyl.news.attention import AssetFeedAttention
 from sibyl.news.fear_greed import FearGreed
+from sibyl.news.story_coverage import StoryCoverage
 from sibyl.services.markets.analytics import performance_metrics
 from sibyl.services.research.crypto_library import CryptoLibrary
 from sibyl.services.research.edgar import Edgar
@@ -103,6 +104,8 @@ class Research:
         self.crypto = CryptoLibrary(settings.data_dir)
         self.news_service = NewsService(settings, data_settings=data_settings)
         self.fear_greed = FearGreed(self.news_service.repository)
+        key = settings.alphai_api_key.get_secret_value().strip()
+        self.story_coverage = StoryCoverage(key) if key else None
         self.attention = AssetFeedAttention(
             data_settings.assetfeed_key if data_settings else settings.assetfeed_api_key.get_secret_value()
         )

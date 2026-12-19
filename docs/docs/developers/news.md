@@ -105,3 +105,19 @@ The tool returns two daily series for the selected asset over 7, 30 or 90 days: 
 Reporter follows the News asset filter when no asset is supplied. Each series has its own status, latest observation date, fetch time and failure reason. The in-memory cache refreshes after 15 minutes and keeps the last good observations on failure while they remain inside the requested window. A series whose latest observation is more than two UTC days old is marked stale even after a successful fetch. A successful response with no sentiment observations shows missing coverage. Provider errors and usage limits report an availability problem. The key goes only in the provider's `Authorization: Bearer` header.
 
 Saving settings makes no provider calls. **Check connection** sends one Bitcoin-mentions request. Reporter can request both series when the user asks about social attention. Demo News makes no AssetFeed requests, including when the server has an API key.
+
+## Compare publisher coverage (optional)
+
+Set `SIBYL_ALPHAI_API_KEY` to your own [AlphAI key](https://alphai.io/developers)
+in the server environment and restart Sibyl to add `story_coverage` to Reporter.
+In live News, try “Which recent BTC stories have more than one publisher?” and
+then “Show me the links for the first one.” Each tool call uses one request.
+Only the requested coin or story ID and sample controls go to the provider.
+Demo News stays offline.
+
+The first read samples 20 grouped results for BTC-USD or ETH-USD and shows up
+to three stories carried by multiple publisher domains. The second read lists
+one link per domain, up to five, from the first 20 articles behind a story.
+A syndicated piece can appear on several sites. The count alone cannot show
+whether their reporting was independent. These are external results. Sibyl
+keeps its existing archive, filters and VADER scores unchanged.
